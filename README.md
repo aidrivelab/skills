@@ -54,6 +54,34 @@ AIDriveLab Skills 是一个开源的 AI 技能库，专注于为开发者提供�
 
 ---
 
+### photo-sketch-video | 照片转手绘素描视频生成器
+
+将一张人物 / 风景照片转化为「照片 → 素描渐变」的竖屏短视频：基于 VideoGen 让照片自然「活起来」+ ImageGen 保真重绘线稿 + ffmpeg 线性过渡合成，纯本地脚本驱动，无需手动剪辑。
+![照片转素描视频效果示意](docs/images/photo-sketch-video/demo.png)
+
+**What It Does:**
+- 输入一张照片，自动产出 6 秒竖屏（1080×1920）素描渐变动画
+- VideoGen 驱动照片微动（微笑 / 呼吸感），保留人物神韵
+- ImageGen 以 `input_fidelity: high` 重绘线稿，规避「龅牙 / 不像本人」
+- ffmpeg `blend` 滤镜做照片 ↔ 素描的平滑过渡，素描定格 ≥ 1 秒
+- 额外导出一张高清最终素描截图，可直接当封面
+
+**Key Features:**
+- 小图也能高清：自动 PIL 放大 → VideoGen 重建 → 截帧当封面，告别糊图
+- 去水印策略：用 VideoGen 帧截封面，规避 ImageGen 强制「图片由 AI 生成」水印
+- 零手工剪辑：一条命令跑完四步管线（VideoGen → 抽帧 → ImageGen → 过渡合成）
+- 跨平台：纯 Python + ffmpeg，Windows / Mac / Linux 通用
+
+**踩坑沉淀（已写入 SKILL.md）：**
+- 传统 skeleton tracing / Anime2Sketch 神经网络线稿会毁人像，本 Skill 改用 AI 重绘路线
+- ImageGen 无 identity-locking，prompt 禁提「素描」否则变漫画
+- VideoGen 拒收 < 300×300 输入，需先放大
+- concat 流拷贝会出现帧率异常，须强制 30fps 重编码
+
+[查看详情 →](./skills/photo-sketch-video/)
+
+---
+
 ## Installation
 
 ### For Claude Users
@@ -62,15 +90,15 @@ Copy the skill files to your Claude skills directory:
 
 ```bash
 # Create the skill directory
-mkdir -p ~/.claude/skills/poster-prompt
+mkdir -p ~/.claude/skills/photo-sketch-video
 
 # Copy the files (or download from this repo)
-cp -r skills/poster-prompt/* ~/.claude/skills/poster-prompt/
+cp -r skills/photo-sketch-video/* ~/.claude/skills/photo-sketch-video/
 ```
 
 Then use it by typing in Claude:
 ```
-帮我拆解这个机械键盘
+把这张照片做成手绘素描视频
 ```
 
 ### For Trae Users
@@ -79,10 +107,10 @@ Place the skill in your Trae skills directory:
 
 ```bash
 # Create the skill directory
-mkdir -p .trae/skills/poster-prompt
+mkdir -p .trae/skills/photo-sketch-video
 
 # Copy the files
-cp -r skills/poster-prompt/* .trae/skills/poster-prompt/
+cp -r skills/photo-sketch-video/* .trae/skills/photo-sketch-video/
 ```
 
 ### For VS Code + Cline Users
@@ -105,19 +133,18 @@ Download the skill ZIP file and import it through the IDE's skills manager.
 
 ### Basic Workflow
 
-1. **Activate Skill**: Trigger the skill in your IDE (e.g., "拆解机械键盘")
-2. **Select Model**: Tell the AI which image generation model you're using
-3. **Describe Needs**: Specify the item to decompose and style preferences
-4. **Get Prompt**: Receive optimized prompts for your chosen model
-5. **Generate Image**: Copy the prompt to your AI image generation tool
+1. **Activate Skill**: Trigger the skill in your IDE (e.g., "把这张照片做成手绘素描视频")
+2. **Provide Photo**: Hand the skill a portrait / scenery photo
+3. **Run Pipeline**: The skill drives VideoGen → frame extract → ImageGen → ffmpeg transition
+4. **Get Video**: Receive a 6s vertical sketch-transition MP4 + a final sketch screenshot
+5. **Publish**: Use the screenshot as cover, drop the video into your article / reel
 
 ### Example
 
 ```
-用户：帮我拆解这个机械键盘
-AI：请问你使用的是哪个 AI 绘图模型？
-用户：豆包
-AI：【生成豆包优化的中文提示词】
+用户：把这张照片做成手绘素描视频
+AI：【VideoGen 让照片微动】→【抽帧】→【ImageGen 重绘线稿】→【ffmpeg 合成渐变】
+AI：已生成 photo_sketch_final.mp4 + final_sketch_screenshot.png，可直接当封面
 ```
 
 ---
@@ -128,9 +155,9 @@ AI：【生成豆包优化的中文提示词】
 |------|---------|
 | `README.md` | 本文件 |
 | `LICENSE` | MIT 许可证 |
-| `skills/poster-prompt/SKILL.md` | 技能入口文件 |
-| `skills/poster-prompt/assets/` | 模板资源目录 |
-| `skills/poster-prompt/references/` | 参考文档和配置 |
+| `skills/photo-sketch-video/SKILL.md` | 技能入口文件 |
+| `skills/photo-sketch-video/scripts/sketch_video_helper.py` | 四步管线脚本（抽帧 / 过渡 / 拼接 / 截图） |
+| `skills/photo-sketch-video/references/pipeline.md` | 管线原理与参数说明 |
 
 ---
 
@@ -148,6 +175,7 @@ This repository was built on the belief that:
 ## Roadmap
 
 - [x] poster-prompt：拆解生图提示词生成器
+- [x] photo-sketch-video：照片转手绘素描视频生成器
 - [ ] code-review：代码审查助手
 - [ ] doc-generator：文档生成器
 - [ ] test-writer：测试用例生成器
@@ -158,6 +186,7 @@ This repository was built on the belief that:
 ## Requirements
 
 - Claude Code CLI 或其他兼容的 AI IDE
+- Python 3.10+ 与 ffmpeg（仅 photo-sketch-video 需要）
 - 无需额外依赖（零依赖设计）
 
 ---
