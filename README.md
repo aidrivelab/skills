@@ -101,6 +101,25 @@ AIDriveLab Skills 是一个开源的 AI 技能库，专注于为开发者提供�
 
 ---
 
+### clear-agent-file | AI 工作垃圾清理
+
+盘点并清理 AI 编程工具留下的缓存、临时文件、日志和剪贴板图片，按「直接清 / 要确认 / 不能删」三类处理，删除只走系统回收站。
+
+**What It Does:**
+- 空间体检：按名字和位置把文件分三类，只读、以脚本判断为准
+- 「直接清」自动移回收站；「要确认」列清单等用户点头；「不能删」只报大小不动
+- 剪贴板图片按时间给三档（保留近 1 月 / 近 3 月 / 全删）
+- 把七条硬盘规矩写进规则文件，以后照做
+
+**Key Features:**
+- 删除一律进回收站，「不能删」加 `--yes` 也拒绝
+- 转述的「同意」不算同意，「要确认」必须用户本人点头
+- Python 3 + Bash，Windows 11 已实测，macOS / Linux 未真机验证
+
+[查看详情 →](./skills/clear-agent-file/)
+
+---
+
 ## Installation
 
 ### For Claude Users
@@ -180,6 +199,10 @@ AI：已生成 photo_sketch_final.mp4 + final_sketch_screenshot.png，可直接�
 | `skills/project-init/SKILL.md` | 技能入口文件 |
 | `skills/project-init/scripts/init.sh` | 一键生成项目治理文件 |
 | `skills/project-init/references/governance.md` | 多 Agent 治理与工作树规范 |
+| `skills/clear-agent-file/SKILL.md` | 技能入口文件 |
+| `skills/clear-agent-file/scripts/scan.py` | 空间体检（只读，分三类） |
+| `skills/clear-agent-file/scripts/trash.py` | 移进回收站（按时间/按清单） |
+| `skills/clear-agent-file/references/rules.md` | 七条硬盘规矩 |
 
 ---
 
@@ -199,6 +222,7 @@ This repository was built on the belief that:
 - [x] poster-prompt：拆解生图提示词生成器
 - [x] photo-sketch-video：照片转手绘素描视频生成器
 - [x] project-init：多 Agent 项目初始化
+- [x] clear-agent-file：AI 工作垃圾清理
 - [ ] code-review：代码审查助手
 - [ ] doc-generator：文档生成器
 - [ ] test-writer：测试用例生成器
