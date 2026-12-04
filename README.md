@@ -82,6 +82,25 @@ AIDriveLab Skills 是一个开源的 AI 技能库，专注于为开发者提供�
 
 ---
 
+### project-init | 多 Agent 项目初始化
+
+为多 Agent 协作项目生成治理宪章、任务看板、ADR 模板与隔离工作树脚本，解决漏提交、假验收和共享脏目录问题。
+
+**What It Does:**
+- 一键生成 `AGENTS.md`、`CLAUDE.md`、`ACTIVE_TASKS.md`、ADR 模板
+- 提供 `new-agent-worktree` / `finish-agent-worktree` / `verify-committed` 三个脚本
+- 在提交快照的临时干净 worktree 中验收，避免未提交文件被测试“借用”
+
+**Key Features:**
+- 每个 Agent 任务独立 worktree，主目录只做协调
+- 看板与 ADR 双轨治理，交付有记录、决策有出处
+- 完工定义明确：整树提交、干净快照验收、看板回填
+- Bash 脚本，Windows / macOS / Linux 通用
+
+[查看详情 →](./skills/project-init/)
+
+---
+
 ## Installation
 
 ### For Claude Users
@@ -158,6 +177,9 @@ AI：已生成 photo_sketch_final.mp4 + final_sketch_screenshot.png，可直接�
 | `skills/photo-sketch-video/SKILL.md` | 技能入口文件 |
 | `skills/photo-sketch-video/scripts/sketch_video_helper.py` | 四步管线脚本（抽帧 / 过渡 / 拼接 / 截图） |
 | `skills/photo-sketch-video/references/pipeline.md` | 管线原理与参数说明 |
+| `skills/project-init/SKILL.md` | 技能入口文件 |
+| `skills/project-init/scripts/init.sh` | 一键生成项目治理文件 |
+| `skills/project-init/references/governance.md` | 多 Agent 治理与工作树规范 |
 
 ---
 
@@ -176,6 +198,7 @@ This repository was built on the belief that:
 
 - [x] poster-prompt：拆解生图提示词生成器
 - [x] photo-sketch-video：照片转手绘素描视频生成器
+- [x] project-init：多 Agent 项目初始化
 - [ ] code-review：代码审查助手
 - [ ] doc-generator：文档生成器
 - [ ] test-writer：测试用例生成器
@@ -187,6 +210,7 @@ This repository was built on the belief that:
 
 - Claude Code CLI 或其他兼容的 AI IDE
 - Python 3.10+ 与 ffmpeg（仅 photo-sketch-video 需要）
+- Bash（project-init 与工作树脚本需要；Windows 用 Git Bash）
 - 无需额外依赖（零依赖设计）
 
 ---
