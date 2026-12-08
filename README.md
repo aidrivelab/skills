@@ -281,3 +281,12 @@ Created by [AIDriveLab](https://www.pcfox.cn) with Claude Code.
 <p align="center">
   Made with ❤️ by <a href="https://www.pcfox.cn">AIDriveLab</a>
 </p>
+
+### Croli 设备限制重置 | aidrivelab-croli-device-reset
+
+解决 Croli 桌面版设备限制问题。Windows 用户：分两阶段重置设备身份（清理凭据管理器设备密钥、安装 ID、会话痕迹，必要时更换 MachineGuid）。macOS/Linux 用户：提供诊断模式检查安装状态、日志错误、问题原因。Windows 有完整重置功能，其他平台提供问题诊断。
+
+**版本**: 2.0.1
+**类别**: 工具
+
+[查看详情 →](./skills/aidrivelab-croli-device-reset/)
