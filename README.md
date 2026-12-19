@@ -88,14 +88,15 @@ AIDriveLab Skills 是一个开源的 AI 技能库，专注于为开发者提供�
 
 **What It Does:**
 - 一键生成 `AGENTS.md`、`CLAUDE.md`、`ACTIVE_TASKS.md`、ADR 模板
-- 提供 `new-agent-worktree` / `finish-agent-worktree` / `verify-committed` 三个脚本
-- 在提交快照的临时干净 worktree 中验收，避免未提交文件被测试“借用”
+- 提供 `new-agent-worktree` / `finish-agent-worktree` / `verify-committed` 三个脚本，各含行为等价的 Bash 与 PowerShell 版本，初始化脚本会把两套脚本复制到项目 `scripts/` 目录
+- 在提交快照的临时干净 worktree 中验收，避免未提交文件被测试“借用”；临时目录放系统临时目录并自动清理
+- 缺少 `.gitattributes` 时生成通用换行/二进制规则，附「干净快照可复现必检清单」防止换行差异和忽略目录导致的假绿灯
 
 **Key Features:**
 - 每个 Agent 任务独立 worktree，主目录只做协调
 - 看板与 ADR 双轨治理，交付有记录、决策有出处
 - 完工定义明确：整树提交、干净快照验收、看板回填
-- Bash 脚本，Windows / macOS / Linux 通用
+- 双脚本支持：Windows 用 `pwsh` 跑 `.ps1`（不需要 bash），Linux / macOS / Git Bash / WSL 用 `bash` 跑 `.sh`
 
 [查看详情 →](./skills/project-init/)
 
@@ -196,9 +197,13 @@ AI：已生成 photo_sketch_final.mp4 + final_sketch_screenshot.png，可直接�
 | `skills/photo-sketch-video/SKILL.md` | 技能入口文件 |
 | `skills/photo-sketch-video/scripts/sketch_video_helper.py` | 四步管线脚本（抽帧 / 过渡 / 拼接 / 截图） |
 | `skills/photo-sketch-video/references/pipeline.md` | 管线原理与参数说明 |
-| `skills/project-init/SKILL.md` | 技能入口文件 |
-| `skills/project-init/scripts/init.sh` | 一键生成项目治理文件 |
+| `skills/project-init/SKILL.md` | 技能入口文件（含 Windows / Linux 两套完整命令） |
+| `skills/project-init/scripts/init-project.sh` / `.ps1` | 一键生成项目治理文件并复制辅助脚本 |
+| `skills/project-init/scripts/new-agent-worktree.sh` / `.ps1` | 创建隔离 Agent worktree |
+| `skills/project-init/scripts/finish-agent-worktree.sh` / `.ps1` | 完整暂存并提交当前 worktree |
+| `skills/project-init/scripts/verify-committed.sh` / `.ps1` | 在系统临时目录的干净 worktree 中验收 |
 | `skills/project-init/references/governance.md` | 多 Agent 治理与工作树规范 |
+| `skills/project-init/references/clean-snapshot-checklist.md` | 干净快照可复现必检清单 |
 | `skills/clear-agent-file/SKILL.md` | 技能入口文件 |
 | `skills/clear-agent-file/scripts/scan.py` | 空间体检（只读，分三类） |
 | `skills/clear-agent-file/scripts/trash.py` | 移进回收站（按时间/按清单） |
@@ -234,7 +239,7 @@ This repository was built on the belief that:
 
 - Claude Code CLI 或其他兼容的 AI IDE
 - Python 3.10+ 与 ffmpeg（仅 photo-sketch-video 需要）
-- Bash（project-init 与工作树脚本需要；Windows 用 Git Bash）
+- PowerShell 7+（仅 Windows 运行 project-init 的 `.ps1` 脚本需要）或 Bash（Linux / macOS / Git Bash / WSL 使用 `.sh` 脚本）
 - 无需额外依赖（零依赖设计）
 
 ---
