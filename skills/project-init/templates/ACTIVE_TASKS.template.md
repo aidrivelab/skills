@@ -18,6 +18,16 @@
 [ 单元测试状态 ]: ✅ Pass
 ```
 
+### AgentMCP 实时状态（自动刷新）
+
+> 下方标记块由 `scripts/sync-agentmcp-status.mjs` 自动刷新（数据来自 AgentMCP Hub `GET /projects/parallel-status`），**不要手工编辑块内内容**；标记块以外的内容照常手工维护，脚本不会改动。
+
+<!-- AGENTMCP:LIVE_STATE:START -->
+> 🤖 **AgentMCP 实时状态**（由 `scripts/sync-agentmcp-status.mjs` 自动刷新，请勿手工编辑本区块；块外内容照常手工维护）
+>
+> - 当前状态：尚未刷新（运行 `node scripts/sync-agentmcp-status.mjs --project-path .` 获取 Hub 实时状态）
+<!-- AGENTMCP:LIVE_STATE:END -->
+
 ---
 
 ## 二、新 Agent 入场操作指南 (开工协议)

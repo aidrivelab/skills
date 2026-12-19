@@ -79,17 +79,19 @@ $adrExtra = @{
 }
 Render-Template -Source (Join-Path $templateDir 'ADR.template.md') -Destination 'docs/decisions/01-adr-initial-architecture.md' -Extra $adrExtra
 
-foreach ($helper in @('new-agent-worktree', 'finish-agent-worktree', 'verify-committed')) {
-    foreach ($ext in @('ps1', 'sh')) {
-        $file = "$helper.$ext"
-        $destRel = "scripts/$file"
-        $dest = Join-Path $projectRoot $destRel
-        if (Test-Path -LiteralPath $dest) {
-            Write-Output "Skip existing script: $destRel"
-        } else {
-            Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file) -Destination $dest
-            Write-Output "Copied: $destRel"
-        }
+foreach ($file in @(
+    'new-agent-worktree.ps1', 'new-agent-worktree.sh',
+    'finish-agent-worktree.ps1', 'finish-agent-worktree.sh',
+    'verify-committed.ps1', 'verify-committed.sh',
+    'sync-agentmcp-status.mjs', 'sync-agentmcp-status.ps1', 'sync-agentmcp-status.sh'
+)) {
+    $destRel = "scripts/$file"
+    $dest = Join-Path $projectRoot $destRel
+    if (Test-Path -LiteralPath $dest) {
+        Write-Output "Skip existing script: $destRel"
+    } else {
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file) -Destination $dest
+        Write-Output "Copied: $destRel"
     }
 }
 

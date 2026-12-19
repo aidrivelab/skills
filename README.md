@@ -88,7 +88,8 @@ AIDriveLab Skills 是一个开源的 AI 技能库，专注于为开发者提供�
 
 **What It Does:**
 - 一键生成 `AGENTS.md`、`CLAUDE.md`、`ACTIVE_TASKS.md`、ADR 模板
-- 提供 `new-agent-worktree` / `finish-agent-worktree` / `verify-committed` 三个脚本，各含行为等价的 Bash 与 PowerShell 版本，初始化脚本会把两套脚本复制到项目 `scripts/` 目录
+- 提供 `new-agent-worktree` / `finish-agent-worktree` / `verify-committed` 三个脚本，各含行为等价的 Bash 与 PowerShell 版本，初始化脚本会把辅助脚本复制到项目 `scripts/` 目录
+- 提供 `sync-agentmcp-status.mjs`（附 `.sh` / `.ps1` 包装）：读取 AgentMCP `parallel-status`，幂等刷新 `ACTIVE_TASKS.md` 标记块内的实时锁状态，块外手工内容不动；Hub 离线时写入“离线/状态未知”并保留上次内容
 - 在提交快照的临时干净 worktree 中验收，避免未提交文件被测试“借用”；临时目录放系统临时目录并自动清理
 - 缺少 `.gitattributes` 时生成通用换行/二进制规则，附「干净快照可复现必检清单」防止换行差异和忽略目录导致的假绿灯
 
@@ -97,6 +98,7 @@ AIDriveLab Skills 是一个开源的 AI 技能库，专注于为开发者提供�
 - 看板与 ADR 双轨治理，交付有记录、决策有出处
 - 完工定义明确：整树提交、干净快照验收、看板回填
 - 双脚本支持：Windows 用 `pwsh` 跑 `.ps1`（不需要 bash），Linux / macOS / Git Bash / WSL 用 `bash` 跑 `.sh`
+- 与 AgentMCP v0.2.5+ 并行治理对齐：`manage_agent_worktree` / Hub REST（status / create / finish / verify）与本地脚本功能等价、命名一致，可互相替代；Windows 标准流程为 status → create → 派单指向 worktreePath → finish → verify
 
 [查看详情 →](./skills/project-init/)
 
@@ -202,6 +204,7 @@ AI：已生成 photo_sketch_final.mp4 + final_sketch_screenshot.png，可直接�
 | `skills/project-init/scripts/new-agent-worktree.sh` / `.ps1` | 创建隔离 Agent worktree |
 | `skills/project-init/scripts/finish-agent-worktree.sh` / `.ps1` | 完整暂存并提交当前 worktree |
 | `skills/project-init/scripts/verify-committed.sh` / `.ps1` | 在系统临时目录的干净 worktree 中验收 |
+| `skills/project-init/scripts/sync-agentmcp-status.mjs` / `.sh` / `.ps1` | 同步 AgentMCP 实时并行状态到 `ACTIVE_TASKS.md` 标记块 |
 | `skills/project-init/references/governance.md` | 多 Agent 治理与工作树规范 |
 | `skills/project-init/references/clean-snapshot-checklist.md` | 干净快照可复现必检清单 |
 | `skills/clear-agent-file/SKILL.md` | 技能入口文件 |
@@ -239,7 +242,8 @@ This repository was built on the belief that:
 
 - Claude Code CLI 或其他兼容的 AI IDE
 - Python 3.10+ 与 ffmpeg（仅 photo-sketch-video 需要）
-- PowerShell 7+（仅 Windows 运行 project-init 的 `.ps1` 脚本需要）或 Bash（Linux / macOS / Git Bash / WSL 使用 `.sh` 脚本）
+- PowerShell 7+（Windows 使用 project-init 的 `.ps1` 脚本）或 Bash（Linux / macOS / Git Bash / WSL 使用 `.sh` 脚本）
+- Node.js 18+（仅 project-init 同步 AgentMCP 实时状态到白板时需要；AgentMCP Hub 为可选增强）
 - 无需额外依赖（零依赖设计）
 
 ---

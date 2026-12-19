@@ -37,17 +37,14 @@ render_template "$TEMPLATE_DIR/ADR.template.md" docs/decisions/01-adr-initial-ar
   '{{PROBLEM_DESCRIPTION}}' 'Shared local directories let agents miss uncommitted dependencies and create false-green verification results.' \
   '{{DECISION_DETAILS}}' 'Each task uses an isolated Git worktree, commits all changes with git add -A, and verifies the commit in a clean temporary worktree.' \
   '{{CONSTRAINTS_AND_WARNINGS}}' 'The main worktree is for coordination only; uncommitted files are never verification evidence. Pin text line endings with .gitattributes and let scripts create their own ignored or system-temp directories.'
-for helper in new-agent-worktree finish-agent-worktree verify-committed; do
-  for ext in sh ps1; do
-    file="$helper.$ext"
-    if [[ ! -e "scripts/$file" ]]; then
-      cp "$SCRIPT_DIR/$file" "scripts/$file"
-      if [[ "$ext" == "sh" ]]; then chmod +x "scripts/$file" 2>/dev/null || true; fi
-      echo "Copied: scripts/$file"
-    else
-      echo "Skip existing script: scripts/$file"
-    fi
-  done
+for file in new-agent-worktree.sh new-agent-worktree.ps1 finish-agent-worktree.sh finish-agent-worktree.ps1 verify-committed.sh verify-committed.ps1 sync-agentmcp-status.mjs sync-agentmcp-status.sh sync-agentmcp-status.ps1; do
+  if [[ ! -e "scripts/$file" ]]; then
+    cp "$SCRIPT_DIR/$file" "scripts/$file"
+    if [[ "$file" == *.sh || "$file" == *.mjs ]]; then chmod +x "scripts/$file" 2>/dev/null || true; fi
+    echo "Copied: scripts/$file"
+  else
+    echo "Skip existing script: scripts/$file"
+  fi
 done
 if [[ ! -e .gitattributes ]]; then
   cat > .gitattributes <<'EOF'
