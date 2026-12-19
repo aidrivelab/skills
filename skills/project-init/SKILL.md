@@ -8,13 +8,11 @@ description_en: Initialize multi-agent project governance, isolate agent worktre
 examples_zh:
   - 初始化当前项目的多 Agent 协作规范
   - 为项目生成治理宪章、任务看板和架构决策模板
-  - 解决多个 Agent 共用目录导致的漏提交和假绿灯问题
-  - 在 Windows 上用 PowerShell 走通初始化、隔离工作区、完整提交和干净快照验收
+  - 解决多个 Agent 共用目录导致的漏提交和假绿灯问题（含 Windows 仅 PowerShell 流程）
 examples_en:
   - Initialize multi-agent project governance
   - Generate governance charter and task board
-  - Prevent missing commits and false positives
-  - Run the full worktree and clean-snapshot verification flow on Windows with PowerShell
+  - Prevent missing commits and false positives (including Windows PowerShell-only flow)
 version: 1.1.0
 license: MIT
 metadata:
