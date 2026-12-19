@@ -1,5 +1,5 @@
 ---
-name: project-init
+name: aidrivelab-project-init
 display_name: 多 Agent 项目初始化
 display_name_en: Multi-Agent Project Initialization
 description: Use when initializing a project, scaffolding multi-agent governance, isolating agent workspaces, syncing AgentMCP live parallel status into the task board, or preventing missing commits and dirty-worktree false positives. Provides equivalent Bash, PowerShell and Node.js cross-platform scripts.
@@ -13,7 +13,7 @@ examples_en:
   - Initialize multi-agent project governance and the task board
   - Use AgentMCP worktrees and auto-refresh live status in ACTIVE_TASKS.md
   - Prevent missing commits and false positives (including Windows PowerShell-only flow)
-version: 1.2.0
+version: 1.2.1
 license: MIT
 metadata:
   author: AIDriveLab
@@ -298,6 +298,6 @@ AgentMCP v0.2.5+ 提供 MCP 工具 `manage_agent_worktree`（`status` / `create`
 
 ---
 
-**版本**: 1.2.0  
+**版本**: 1.2.1  
 **许可证**: MIT  
 **维护者**: AIDriveLab

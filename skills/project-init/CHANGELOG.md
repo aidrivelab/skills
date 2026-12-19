@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/zh-CN/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.1] - 2026-12-19
+### Fixed
+- 修正 WorkBuddy 平台资产 name：`SKILL.md` 的 `name` 由 `project-init` 改回平台已有资产标识 `aidrivelab-project-init`（平台 name 不可变）
+- WorkBuddy 打包 ZIP 根层目录同步改为 `aidrivelab-project-init/`；仓库目录与本地技能目录仍保持 `project-init`（已在 `dev/PUBLISH-CHECKLIST.md` 记录该例外）
+
 ## [1.2.0] - 2026-12-19
 ### Added
 - `templates/ACTIVE_TASKS.template.md` 新增用 `<!-- AGENTMCP:LIVE_STATE:START -->` / `<!-- AGENTMCP:LIVE_STATE:END -->` 包裹的“AgentMCP 实时状态”区块，保留原有手工填写内容，块外内容不被脚本改动

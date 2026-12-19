@@ -239,6 +239,7 @@ bash ./scripts/verify-committed.sh \
 
 ## 平台说明与限制
 
+- **WorkBuddy 资产名**：平台上架使用的 `name` 为 `aidrivelab-project-init`（平台资产名创建后不可修改）；仓库目录与本地技能目录仍为 `project-init`，WorkBuddy 发布 ZIP 的根层目录名与 `SKILL.md` 的 `name` 一致，均为 `aidrivelab-project-init/`。
 - **Windows**：使用 `.ps1` 脚本，需要 PowerShell 7+（`pwsh`），不要求安装 bash；也可以使用 AgentMCP MCP/REST。
 - **Linux / macOS / Git Bash / WSL**：使用 `.sh` 脚本（Bash）。
 - **同步脚本**：`sync-agentmcp-status.mjs` 需要 Node.js 18+；`.sh` / `.ps1` 只是 node 的薄包装。
